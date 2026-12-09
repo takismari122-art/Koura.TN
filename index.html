@@ -1,1 +1,85 @@
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Koura TN</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:white;font-family:Arial,sans-serif}
+header{background:#111b30;padding:22px;text-align:center;border-bottom:2px solid #19c785}
+h1{color:#19c785;margin:0;font-size:30px}
+header p{color:#aaa}
+.balance{background:#17243a;margin:18px;padding:20px;border-radius:14px;text-align:center}
+.balance strong{display:block;color:#19c785;font-size:30px;margin-top:10px}
+h2{padding:0 18px;font-size:20px}
+.match{background:#17243a;margin:14px;padding:18px;border-radius:12px}
+.teams{display:flex;justify-content:space-between;align-items:center;font-weight:bold}
+.odds{display:flex;gap:8px;margin-top:18px}
+.odds button{flex:1;background:#263a52;color:white;border:1px solid #19c785;padding:13px 5px;border-radius:8px}
+.odds button:active{background:#19c785;color:#07130e}
+footer{text-align:center;padding:25px;color:#888}
+</style>
+</head>
+<body>
+<header>
+<h1>⚽ Koura TN</h1>
+<p>مرحبا بيك في عالم كرة القدم</p>
+</header>
+
+<div class="balance">
+رصيدك الافتراضي
+<strong id="points">1000 نقطة</strong>
+</div>
+
+<h2>🏆 مباريات اليوم</h2>
+
+<div class="match">
+<div class="teams">
+<span>🇹🇳 تونس</span>
+<span>VS</span>
+<span>🇲🇦 المغرب</span>
+</div>
+<div class="odds">
+<button onclick="choose(1.8)">1<br>1.80</button>
+<button onclick="choose(3.2)">X<br>3.20</button>
+<button onclick="choose(2.1)">2<br>2.10</button>
+</div>
+</div>
+
+<div class="match">
+<div class="teams">
+<span>🔵 برشلونة</span>
+<span>VS</span>
+<span>⚪ ريال مدريد</span>
+</div>
+<div class="odds">
+<button onclick="choose(2.2)">1<br>2.20</button>
+<button onclick="choose(3.4)">X<br>3.40</button>
+<button onclick="choose(2.5)">2<br>2.50</button>
+</div>
+</div>
+
+<footer>
+Koura TN © 2026<br>
+لعبة توقعات بنقاط افتراضية
+</footer>
+
+<script>
+let points=1000;
+function choose(odd){
+let amount=prompt("قداش تحب تلعب من النقاط الافتراضية؟");
+amount=Number(amount);
+if(!Number.isInteger(amount)||amount<=0||amount>points){
+alert("الرجاء إدخال عدد صحيح ضمن رصيدك");
+return;
+}
+points-=amount;
+document.getElementById("points").textContent=points+" نقطة";
+alert("تم تسجيل التوقع تجريبياً. الكوتة: "+odd+"\nالنقاط المحجوزة: "+amount);
+}
+</script>
+</body>
+  </html>
+
